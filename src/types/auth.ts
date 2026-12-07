@@ -54,3 +54,9 @@ export interface AuthContextValue {
 	) => Promise<void>;
 	logout: () => void;
 }
+
+export interface JwtPayload {
+	sub: string;
+	seqMbr: number;
+	nmNick: string;
+}

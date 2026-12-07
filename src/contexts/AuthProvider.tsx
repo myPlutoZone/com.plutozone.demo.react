@@ -16,8 +16,9 @@
  * History		: [NO][Programmer][Description]
  *				: [20261027185600][pluto#plutozone.com][CREATE: Initial Release]
 */
+import { jwtDecode } from "jwt-decode";
 import { createContext, useContext, useState, type ReactNode } from "react";
-import type { AuthContextValue, Member } from "../types/auth";
+import type { AuthContextValue, Member, JwtPayload } from "../types/auth";
 import * as authApi from "../api/auth";
 
 const AuthContext =	createContext<AuthContextValue | undefined>(undefined);
@@ -44,11 +45,21 @@ export function AuthProvider({ children }: Props) {
 
 		try {
 			const result = await authApi.login({email, password});
-			
+			// [2026-12-07][pluto#brightsoft.co.kr][INSERT: Payload for Member Information]
+			const payload = jwtDecode<JwtPayload>(result.accessToken);
+			const member = {
+				email: payload.sub,
+				seqMbr: payload.seqMbr,
+				nmNick: payload.nmNick
+			};
+
+			// [2026-12-07][pluto#brightsoft.co.kr][BETTER: Member Information from Payload]
 			localStorage.setItem("accessToken"	, result.accessToken);
-			localStorage.setItem("member"		, JSON.stringify(result.member));
+			localStorage.setItem("member"		, JSON.stringify(member));
+			// localStorage.setItem("member"	, JSON.stringify(result.member));
 			setAccessToken(result.accessToken);
-			setMember(result.member);
+			setMember(member);
+			// setMember(result.member);
 		}
 		catch (error) {
 			throw error;
