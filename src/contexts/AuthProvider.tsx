@@ -48,9 +48,9 @@ export function AuthProvider({ children }: Props) {
 			// [2026-12-07][pluto#brightsoft.co.kr][INSERT: Payload for Member Information]
 			const payload = jwtDecode<JwtPayload>(result.accessToken);
 			const member = {
-				email: payload.sub,
-				seqMbr: payload.seqMbr,
-				nmNick: payload.nmNick
+				email: payload.sub
+				, seqMbr: payload.seqMbr
+				, nmNick: payload.nmNick
 			};
 
 			// [2026-12-07][pluto#brightsoft.co.kr][BETTER: Member Information from Payload]
