@@ -54,6 +54,7 @@ Copyright © 2005 plutozone.com All Rights Reserved
 
 ### 1-2. 향후
 - README.md 현행화(3-7. Login 시 응답 등)
+- 로그 아웃 시 클라이언트는 해당 토큰을 즉시 폐기하고 서버 측에서 Redis나 JTI 차단 목록(deny-list)을 사용(참고: JWT는 stateless)
 
 ## 2. History
 - 2026-10-27 [CREATE] Initial Release
