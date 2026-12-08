@@ -22,6 +22,7 @@ import type { PageResponse, Post, PostRequest } from "../types/board";
 export async function getPosts(page = 0, size = 10): Promise<PageResponse<Post>> {
 	const response = await api.get<PageResponse<Post>>(
 		"/v1/posts",
+		// "/v1/posts/list.jsp",
 		{params: {page, size}}
 	);
 	return response.data;

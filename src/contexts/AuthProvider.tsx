@@ -45,7 +45,7 @@ export function AuthProvider({ children }: Props) {
 
 		try {
 			const result = await authApi.login({email, password});
-			// [2026-12-07][pluto#brightsoft.co.kr][INSERT: Payload for Member Information]
+			// [2026-12-07][pluto#plutozone.com][INSERT: Payload for Member Information]
 			const payload = jwtDecode<JwtPayload>(result.accessToken);
 			const member = {
 				email: payload.sub
@@ -53,7 +53,7 @@ export function AuthProvider({ children }: Props) {
 				, nmNick: payload.nmNick
 			};
 
-			// [2026-12-07][pluto#brightsoft.co.kr][BETTER: Member Information from Payload]
+			// [2026-12-07][pluto#plutozone.com][BETTER: Member Information from Payload]
 			localStorage.setItem("accessToken"	, result.accessToken);
 			localStorage.setItem("member"		, JSON.stringify(member));
 			// localStorage.setItem("member"	, JSON.stringify(result.member));

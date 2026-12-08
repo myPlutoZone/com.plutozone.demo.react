@@ -22,6 +22,7 @@ import type { LoginRequest, LoginResponse, SignupRequest, Member } from "../type
 export async function login(request: LoginRequest): Promise<LoginResponse> {
 	const response = await api.post<LoginResponse> (
 		"/v1/auth/login", request
+		// "/v1/auth/login.jsp", request
 	);
 
 	return response.data;
