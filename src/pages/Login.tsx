@@ -18,7 +18,7 @@
 */
 import axios from "axios";
 import type { FormEvent } from "react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { messageErrorApi } from "../api/client";
 import { useAuth } from "../contexts/AuthProvider";
@@ -33,6 +33,16 @@ export default function Login() {
 
 	const [error, setError]		= useState("");
 	const [loading, setLoading]	= useState(false);
+	const hasShownRequiredLoginMessage = useRef(false);
+
+	useEffect(() => {
+		const message = location.state?.message;
+
+		if (typeof message === "string" && !hasShownRequiredLoginMessage.current) {
+			hasShownRequiredLoginMessage.current = true;
+			alert(message);
+		}
+	}, [location.state]);
 
 	async function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
