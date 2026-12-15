@@ -44,7 +44,7 @@ export async function createPost(request: PostRequest): Promise<Post> {
 }
 
 export async function updatePost(seqPost: number, request: PostRequest): Promise<Post> {
-	const response = await api.put<Post>(
+	const response = await api.patch<Post>(
 		`/v1/posts/${seqPost}`,
 		request
 	);
