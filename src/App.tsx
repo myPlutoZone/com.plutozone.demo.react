@@ -38,8 +38,8 @@ export default function App() {
 					<Route element={<ProtectedRoute />} >
 						<Route path="posts" element={<BoardList />} />
 						<Route path="posts/new" element={<BoardForm />} />
-						<Route path="posts/:id" element={<BoardDetail />} />
-						<Route path="posts/:id/edit" element={<BoardForm />} />
+						<Route path="posts/:seqPost" element={<BoardDetail />} />
+						<Route path="posts/:seqPost/edit" element={<BoardForm />} />
 					</Route>
 				</Route>
 				<Route path="*" element={<Navigate to="/posts" replace />} />
