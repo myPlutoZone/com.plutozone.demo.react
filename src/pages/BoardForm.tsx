@@ -109,17 +109,22 @@ export default function BoardForm() {
 
 				navigate(`/posts/${seqPost}`);
 			} else {
-				const post =
+				// [2026-12-16][pluto#plutozone.com][UPDATE: redirect /posts]
+				createPost({
+						title,
+						content,
+					});
+				/*
 					await createPost({
 						title,
 						content,
 					});
-
+				*/
 				alert(
 					"게시글이 등록되었습니다."
 				);
-
-				navigate(`/posts/${post.seqPost}`);
+				navigate(`/posts`);
+				// navigate(`/posts/${post.seqPost}`);
 			}
 		} catch (error: unknown) {
 			setError(
