@@ -45,11 +45,11 @@ export default function BoardDetail() {
 	}, [seqPost]);
 
 	async function loadPost(
-		postId: number
+		seqPost: number
 	) {
 		try {
 			const result =
-				await getPost(postId);
+				await getPost(seqPost);
 
 			setPost(result);
 		} catch (error: unknown) {
@@ -116,7 +116,7 @@ export default function BoardDetail() {
 
 					<div className="post-meta">
 						<span>
-							작성자: {post.registerNmNick}
+							작성자: {post.nmNick}
 						</span>
 
 						<span>

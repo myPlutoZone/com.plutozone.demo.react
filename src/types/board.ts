@@ -21,7 +21,7 @@ export interface Post {
 	title: string;
 	content: string;
 	register: number;
-	registerNmNick: string;
+	nmNick: string;
 	dtReg: string;
 	dtUpt: string;
 }

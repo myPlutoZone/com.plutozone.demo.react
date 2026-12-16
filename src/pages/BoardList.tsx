@@ -122,7 +122,7 @@ export default function BoardList() {
 										</td>
 
 										<td>
-											{post.registerNmNick}
+											{post.nmNick}
 										</td>
 
 										<td>
