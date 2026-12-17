@@ -52,7 +52,7 @@ Copyright © 2005 plutozone.com All Rights Reserved
 | Frontend | HTTP Client | Axios or Fetch |
 | Common | Source | Git |
 
-### 1-2. 향후(개선 or 확장)
+### 1-2. 향후(필수 or 개선 or 권장 or 확장)
 - [예정] [확장] 서버 측에서 Redis나 JTI 차단 목록(deny-list)을 사용(참고: JWT는 stateless이며 로그 아웃 시 클라이언트는 해당 토큰을 즉시 폐기)
 
 ## 2. History

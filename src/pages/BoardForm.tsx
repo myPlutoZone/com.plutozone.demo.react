@@ -23,27 +23,14 @@ import { createPost, getPost, updatePost } from "../api/board";
 import { messageErrorApi } from "../api/client";
 
 export default function BoardForm() {
-	const { seqPost } = useParams();
-
-	const navigate = useNavigate();
-
-	const isEdit =
-		Boolean(seqPost);
-
-	const [title, setTitle] =
-		useState("");
-
-	const [content, setContent] =
-		useState("");
-
-	const [loading, setLoading] =
-		useState(false);
-
-	const [initialLoading, setInitialLoading] =
-		useState(isEdit);
-
-	const [error, setError] =
-		useState("");
+	const { seqPost }							= useParams();
+	const navigate								= useNavigate();
+	const isEdit								= Boolean(seqPost);
+	const [title, setTitle]						= useState("");
+	const [content, setContent]					= useState("");
+	const [loading, setLoading]					= useState(false);
+	const [initialLoading, setInitialLoading]	= useState(isEdit);
+	const [error, setError]						= useState("");
 
 	useEffect(() => {
 		if (isEdit && seqPost) {
@@ -51,42 +38,31 @@ export default function BoardForm() {
 		}
 	}, [seqPost, isEdit]);
 
-	async function loadPost(
-		postId: number
-	) {
+	async function loadPost(postId: number) {
 		try {
-			const post =
-				await getPost(postId);
+			const post = await getPost(postId);
 
 			setTitle(post.title);
 			setContent(post.content);
-		} catch (error: unknown) {
-			setError(
-				messageErrorApi(error, "게시글을 불러오지 못했습니다!")
-			);
-		} finally {
+		}
+		catch (error: unknown) {
+			setError(messageErrorApi(error, "게시글을 불러오지 못했습니다!"));
+		}
+		finally {
 			setInitialLoading(false);
 		}
 	}
 
-	async function handleSubmit(
-		event: FormEvent<HTMLFormElement>
-	) {
+	async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+
 		event.preventDefault();
-
+		
 		if (!title.trim()) {
-			setError(
-				"제목을 입력해주세요."
-			);
-
+			setError("제목을 입력해주세요.");
 			return;
 		}
-
 		if (!content.trim()) {
-			setError(
-				"내용을 입력해주세요."
-			);
-
+			setError("내용을 입력해주세요.");
 			return;
 		}
 
@@ -95,42 +71,34 @@ export default function BoardForm() {
 
 		try {
 			if (isEdit && seqPost) {
-				await updatePost(
-					Number(seqPost),
-					{
-						title,
-						content,
-					}
-				);
+				// [2026-12-17][pluto#plutozone.com][TODO-필수: UPDATE]
+				alert("추후 게시글 수정 기능은 제공 예정입니다!");
+				return;
 
-				alert(
-					"게시글이 수정되었습니다."
-				);
-
+				await updatePost(Number(seqPost), {title, content});
+				alert("게시글이 수정되었습니다.");
 				navigate(`/posts/${seqPost}`);
-			} else {
+			}
+			else {
 				// [2026-12-16][pluto#plutozone.com][UPDATE: redirect /posts]
-				createPost({
-						title,
-						content,
-					});
+				await createPost({title, content});
 				/*
-					await createPost({
-						title,
-						content,
-					});
+				const post =
+				await createPost({
+					title,
+					content,
+				});
 				*/
-				alert(
-					"게시글이 등록되었습니다."
-				);
+
+				alert("게시글이 등록되었습니다.");
 				navigate(`/posts`);
 				// navigate(`/posts/${post.seqPost}`);
 			}
-		} catch (error: unknown) {
-			setError(
-				messageErrorApi(error, "게시글 저장에 실패했습니다!")
-			);
-		} finally {
+		}
+		catch (error: unknown) {
+			setError(messageErrorApi(error, "게시글 저장에 실패했습니다!"));
+		}
+		finally {
 			setLoading(false);
 		}
 	}
@@ -154,35 +122,13 @@ export default function BoardForm() {
 			</div>
 
 			<div className="card">
-				<form
-					onSubmit={handleSubmit}
-					className="form"
-				>
+				<form onSubmit={handleSubmit} className="form">
 					<label>
-						제목
-
-						<input
-							type="text"
-							value={title}
-							onChange={(e) =>
-								setTitle(e.target.value)
-							}
-							maxLength={200}
-							required
-						/>
+						제목<input type="text" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} required />
 					</label>
 
 					<label>
-						내용
-
-						<textarea
-							value={content}
-							onChange={(e) =>
-								setContent(e.target.value)
-							}
-							rows={15}
-							required
-						/>
+						내용<textarea value={content} onChange={(e) => setContent(e.target.value)} rows={15} required />
 					</label>
 
 					{error && (
@@ -192,21 +138,8 @@ export default function BoardForm() {
 					)}
 
 					<div className="form-actions">
-						<button
-							type="button"
-							className="button"
-							onClick={() =>
-								navigate(-1)
-							}
-						>
-							취소
-						</button>
-
-						<button
-							type="submit"
-							className="button button-primary"
-							disabled={loading}
-						>
+						<button type="button" className="button" onClick={() => navigate(-1)}>취소</button>
+						<button type="submit" className="button button-primary" disabled={loading}>
 							{loading
 								? "저장 중..."
 								: "저장"}

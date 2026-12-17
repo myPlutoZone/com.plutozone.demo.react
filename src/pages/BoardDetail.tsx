@@ -24,19 +24,12 @@ import { useAuth } from "../contexts/AuthProvider";
 import type { Post } from "../types/board";
 
 export default function BoardDetail() {
-	const { seqPost } = useParams();
-	const navigate = useNavigate();
-
-	const { member } = useAuth();
-
-	const [post, setPost] =
-		useState<Post | null>(null);
-
-	const [loading, setLoading] =
-		useState(true);
-
-	const [error, setError] =
-		useState("");
+	const { seqPost }			= useParams();
+	const navigate				= useNavigate();
+	const { member }			= useAuth();
+	const [post, setPost]		= useState<Post | null>(null);
+	const [loading, setLoading]	= useState(true);
+	const [error, setError]		= useState("");
 
 	useEffect(() => {
 		if (seqPost) {
@@ -44,48 +37,34 @@ export default function BoardDetail() {
 		}
 	}, [seqPost]);
 
-	async function loadPost(
-		seqPost: number
-	) {
+	async function loadPost(seqPost: number) {
 		try {
-			const result =
-				await getPost(seqPost);
-
+			const result = await getPost(seqPost);
 			setPost(result);
-		} catch (error: unknown) {
-			setError(
-				messageErrorApi(error, "게시글을 찾을 수 없습니다!")
-			);
-		} finally {
+		}
+		catch (error: unknown) {
+			setError(messageErrorApi(error, "게시글을 찾을 수 없습니다!"));
+		}
+		finally {
 			setLoading(false);
 		}
 	}
 
 	async function handleDelete() {
-		if (!post) {
-			return;
-		}
+		if (!post) {return;}
 
-		if (
-			!window.confirm(
-				"게시글을 삭제하시겠습니까?"
-			)
-		) {
-			return;
-		}
+		if (!window.confirm("게시글을 삭제하시겠습니까?")) {return;	}
 
 		try {
-			await deletePost(post.seqPost);
-
-			alert(
-				"게시글이 삭제되었습니다."
-			);
-
+			// [2026-12-17][pluto#plutozone.com][TODO-필수: DELETE]
+			alert("추후 게시글 삭제 기능은 제공 예정입니다!");
+			return;
+			// await deletePost(post.seqPost);
+			alert("게시글이 삭제되었습니다.");
 			navigate("/posts");
-		} catch (error: unknown) {
-			alert(
-				messageErrorApi(error, "게시글 삭제에 실패했습니다!")
-			);
+		}
+		catch (error: unknown) {
+			alert(messageErrorApi(error, "게시글 삭제에 실패했습니다!"));
 		}
 	}
 
@@ -105,20 +84,15 @@ export default function BoardDetail() {
 		);
 	}
 
-	const isAuthor =
-		member?.seqMbr === post.register;
+	const isAuthor = member?.seqMbr === post.register;
 
 	return (
 		<section>
 			<div className="card">
 				<div className="post-header">
 					<h1>{post.title}</h1>
-
 					<div className="post-meta">
-						<span>
-							작성자: {post.nmNick}
-						</span>
-
+						<span>작성자: {post.nmNick}</span>
 						<span>
 							{new Date(
 								post.dtReg
@@ -126,34 +100,15 @@ export default function BoardDetail() {
 						</span>
 					</div>
 				</div>
-
 				<div className="post-content">
 					{post.content}
 				</div>
-
 				<div className="post-actions">
-					<Link
-						to="/posts"
-						className="button"
-					>
-						목록
-					</Link>
-
+					<Link to="/posts" className="button">목록</Link>
 					{isAuthor && (
 						<>
-							<Link
-								to={`/posts/${post.seqPost}/edit`}
-								className="button"
-							>
-								수정
-							</Link>
-
-							<button
-								className="button button-danger"
-								onClick={handleDelete}
-							>
-								삭제
-							</button>
+							<Link to={`/posts/${post.seqPost}/edit`} className="button">수정</Link>
+							<button className="button button-danger" onClick={handleDelete}>삭제</button>
 						</>
 					)}
 				</div>
